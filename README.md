@@ -17,15 +17,15 @@
 
 ```mermaid
 flowchart LR
-  A[Client] -->|POST /users| B[user-service]
-  B -->|INSERT user (processed=false)| C[(PostgreSQL)]
-  B -->|poll unprocessed users| D[user worker]
-  D -->|publish user_created + message TTL| E[(users_delayed_queue)]
-  E -->|DLX after TTL| F[(users_queue)]
-  F --> G[notification-service]
-  G -->|POST webhook| H[External webhook]
-  G -->|on error: nack| I[(users_retry_queue)]
-  I -->|TTL + DLX| F
+  A["Client"] -->|"POST /users"| B["user-service"]
+  B -->|"INSERT user (processed=false)"| C[("PostgreSQL")]
+  B -->|"poll unprocessed users"| D["user worker"]
+  D -->|"publish user_created + message TTL"| E[("users_delayed_queue")]
+  E -->|"DLX after TTL"| F[("users_queue")]
+  F --> G["notification-service"]
+  G -->|"POST webhook"| H["External webhook"]
+  G -->|"on error: nack"| I[("users_retry_queue")]
+  I -->|"TTL + DLX"| F
 ```
 
 ## Project Structure

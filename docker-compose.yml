@@ -44,8 +44,7 @@ services:
       RABBITMQ_URL: amqp://admin:admin123@rabbitmq:5672
       RABBITMQ_DELAYED_QUEUE: users_delayed_queue
       RABBITMQ_USERS_QUEUE: users_queue
-      RABBITMQ_MESSAGE_TTL_MS: 20000
-      # RABBITMQ_MESSAGE_TTL_MS: 86400000
+      RABBITMQ_MESSAGE_TTL_MS: 86400000
     ports:
       - "3000:3000"
 
