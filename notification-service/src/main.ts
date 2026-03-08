@@ -3,8 +3,8 @@ import { AppModule } from './app.module';
 import { Transport } from '@nestjs/microservices';
 import * as amqp from 'amqplib';
 
-const MAIN_QUEUE = 'users_queue';
-const RETRY_QUEUE = 'users_retry_queue';
+const MAIN_QUEUE = process.env.RABBITMQ_USERS_QUEUE || 'users_queue';
+const RETRY_QUEUE = process.env.RABBITMQ_RETRY_QUEUE || 'users_retry_queue';
 
 async function setupQueues(rabbitUrl: string): Promise<void> {
   const connection = await amqp.connect(rabbitUrl);

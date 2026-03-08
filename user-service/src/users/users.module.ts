@@ -21,7 +21,6 @@ import { UserSendEventWorker } from './workers/user-send-event.worker';
             deadLetterExchange: '',
             deadLetterRoutingKey:
               process.env.RABBITMQ_USERS_QUEUE || 'users_queue',
-            messageTtl: Number(process.env.RABBITMQ_MESSAGE_TTL_MS) || 86400000,
           },
           persistent: true,
         },

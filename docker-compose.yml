@@ -1,7 +1,6 @@
 version: "3.9"
 
 services:
-
   postgres:
     image: postgres:16
     container_name: postgres-db
@@ -25,7 +24,10 @@ services:
     environment:
       RABBITMQ_DEFAULT_USER: admin
       RABBITMQ_DEFAULT_PASS: admin123
-
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
   user-service:
     build: ./user-service
     container_name: user-service
@@ -40,8 +42,10 @@ services:
       DB_PASSWORD: postgres
       DB_NAME: users_db
       RABBITMQ_URL: amqp://admin:admin123@rabbitmq:5672
-      RABBITMQ_MESSAGE_TTL: 86400000
-      RABBITMQ_TEST_MESSAGE_TTL: 20000
+      RABBITMQ_DELAYED_QUEUE: users_delayed_queue
+      RABBITMQ_USERS_QUEUE: users_queue
+      RABBITMQ_MESSAGE_TTL_MS: 20000
+      # RABBITMQ_MESSAGE_TTL_MS: 86400000
     ports:
       - "3000:3000"
 
@@ -50,12 +54,14 @@ services:
     container_name: notification-service
     restart: always
     depends_on:
-      - rabbitmq
+        rabbitmq:
+          condition: service_healthy
     environment:
       RABBITMQ_URL: amqp://admin:admin123@rabbitmq:5672
+      RABBITMQ_USERS_QUEUE: users_queue
+      RABBITMQ_RETRY_QUEUE: users_retry_queue
       WEB_HOOK_URL: https://webhook.site/c082f65d-30c3-4bf8-83ce-f1ecc0d38d23
       NOTIFICATION_RETRY_TTL_MS: 60000
-      NOTIFICATION_MAX_RETRIES: 5
 
 volumes:
   postgres_data:
