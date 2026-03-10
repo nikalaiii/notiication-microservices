@@ -61,6 +61,7 @@ services:
       RABBITMQ_RETRY_QUEUE: users_retry_queue
       WEB_HOOK_URL: https://webhook.site/c082f65d-30c3-4bf8-83ce-f1ecc0d38d23
       NOTIFICATION_RETRY_TTL_MS: 60000
+      MAX_RERTRIES: 5
 
 volumes:
   postgres_data:
